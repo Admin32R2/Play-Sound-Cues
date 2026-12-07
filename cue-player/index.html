@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play Sound Cues</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <h1>Play Sound Cues</h1>
+      <div class="titlebar-actions">
+        <button id="stopAllBtn" class="small danger" type="button" title="Stop every sound right away (Esc)">Stop all</button>
+        <button id="editBtn" class="small" type="button" aria-pressed="false">Edit list</button>
+      </div>
+    </header>
+
+    <section class="transport">
+      <div class="current" id="current">
+        <div class="current-top">
+          <span class="current-q" id="curQ">–</span>
+          <span class="current-hot" id="curHot"></span>
+          <span class="current-others" id="curOthers"></span>
+        </div>
+        <div class="current-desc" id="curDesc">No cue selected</div>
+        <div class="current-notes" id="curNotes"></div>
+        <div class="current-times">
+          <div><span class="t-label">Elapsed</span><span class="t-val" id="curElapsed">0.0</span></div>
+          <div class="t-right"><span class="t-label">Remaining</span><span class="t-val big" id="curRemaining">0.0</span></div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="curBar"></div></div>
+      </div>
+
+      <div class="controls">
+        <button id="playBtn" class="ctl play" type="button" title="Play the selected cue, or pause / resume it (Space)">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg>
+          <span class="label" id="playLabel">Play</span>
+          <kbd>Space</kbd>
+        </button>
+        <button id="fadeBtn" class="ctl fade" type="button" title="Fade out what is playing (F)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3v16H3zM8.5 8h3v12h-3zM14 12h3v8h-3zM19.5 16h2.5v4h-2.5z"/></svg>
+          <span class="label">Fade</span>
+          <kbd>F</kbd>
+        </button>
+        <button id="nextBtn" class="ctl next" type="button" title="Stop what is playing, then play the next cue (N)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13l9.5-6.5zM16 5.5h3v13h-3z"/></svg>
+          <span class="label">Next</span>
+          <kbd>N</kbd>
+        </button>
+      </div>
+    </section>
+
+    <section class="editbar" id="editbar" hidden>
+      <button id="addBtn" class="small primary" type="button">+ Add sound</button>
+      <button id="archiveBtn" class="small" type="button">Archive <span class="count" id="archiveCount">0</span></button>
+      <button id="resetBtn" class="small" type="button">Reset to default</button>
+      <span class="hint">Hold a cue and drag it up or down to reorder, or use its ⋮ menu. You can also drop audio files onto the list.</span>
+    </section>
+
+    <section class="cuelist" id="cuelist">
+      <div class="cl-title">Cue List</div>
+      <div class="cl-body" id="scroller">
+        <div class="cl-head row-grid">
+          <div class="c-icon"></div>
+          <div class="c-en">EN</div>
+          <div class="c-q">Q#</div>
+          <div class="c-hot">Hot</div>
+          <div class="c-desc">Description</div>
+          <div class="c-dur num">Duration</div>
+          <div class="c-elapsed num">Elapsed</div>
+          <div class="c-rem num">Remaining</div>
+          <div class="c-fade num">Fade</div>
+          <div class="c-vol num">Vol</div>
+          <div class="c-more"></div>
+        </div>
+        <div id="rows" class="rows"></div>
+        <div class="row row-grid end-row" id="endRow">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#d62828"/><text x="12" y="15" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="Arial">END</text></svg>
+            <span class="sel-icon"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#e0202a"/></svg></span>
+          </div>
+          <div class="c-en"></div><div class="c-q"></div><div class="c-hot"></div>
+          <div class="c-desc">-- List End --</div>
+          <div class="c-dur"></div><div class="c-elapsed"></div><div class="c-rem"></div><div class="c-fade"></div><div class="c-vol"></div><div class="c-more"></div>
+        </div>
+      </div>
+      <div class="drop-overlay">Drop audio files to add them to the list</div>
+    </section>
+
+    <footer class="footer">
+      <label class="autoadv"><input type="checkbox" id="autoAdvance"> Select the next cue when a sound ends</label>
+      <span class="keys">Keys: <kbd>Space</kbd> play/pause · <kbd>F</kbd> fade out · <kbd>N</kbd> play next · <kbd>↑</kbd><kbd>↓</kbd> select · <kbd>Esc</kbd> stop all · cue letters play that cue</span>
+    </footer>
+  </div>
+
+  <!-- Add sound: pick from the library or upload -->
+  <dialog id="addDialog" class="dlg wide" aria-labelledby="addTitle">
+    <form method="dialog" class="dlg-inner">
+      <header class="dlg-head">
+        <div>
+          <h2 id="addTitle">Add sound</h2>
+          <div class="dlg-sub" id="addWhere">Adds to the end of the cue list</div>
+        </div>
+        <button class="x" value="close" aria-label="Close">×</button>
+      </header>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" role="tab" data-tab="library" aria-selected="true">Library</button>
+        <button type="button" class="tab" role="tab" data-tab="upload" aria-selected="false">Upload</button>
+      </div>
+      <div class="tabpanel" id="tab-library" role="tabpanel">
+        <div class="lib" id="libraryList"></div>
+      </div>
+      <div class="tabpanel" id="tab-upload" role="tabpanel" hidden>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" multiple hidden>
+          <strong>Choose audio files</strong>
+          <span>or drop them here (MP3, WAV, M4A, OGG)</span>
+        </label>
+        <p class="dlg-note">Uploaded sounds are kept in this browser. They are added to the cue list and also saved to the Library, so you can reuse them.</p>
+      </div>
+      <footer class="dlg-foot"><button class="small" value="close">Done</button></footer>
+    </form>
+  </dialog>
+
+  <!-- Archive: cues taken out of the list -->
+  <dialog id="archiveDialog" class="dlg wide" aria-labelledby="archiveTitle">
+    <form method="dialog" class="dlg-inner">
+      <header class="dlg-head">
+        <div>
+          <h2 id="archiveTitle">Archive</h2>
+          <div class="dlg-sub">Cues removed from the list. Restore one to put it back where it was.</div>
+        </div>
+        <button class="x" value="close" aria-label="Close">×</button>
+      </header>
+      <div class="lib" id="archiveList"></div>
+      <footer class="dlg-foot"><button class="small" value="close">Done</button></footer>
+    </form>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog id="confirmDialog" class="dlg" aria-labelledby="confirmTitle">
+    <form method="dialog" class="dlg-inner">
+      <h2 id="confirmTitle"></h2>
+      <p class="confirm-msg" id="confirmMsg"></p>
+      <footer class="dlg-foot">
+        <button class="small" value="cancel">Cancel</button>
+        <button class="small primary" value="ok" id="confirmOk">OK</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

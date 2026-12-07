@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Production>
+  <Version>3.0.244.0</Version>
+  <FileName>C:\Users\ralph\Downloads\Play Sound Cues\Play Sound Cues.mpp</FileName>
+  <LastModified>2026-11-23 5:06:47 am</LastModified>
+  <General>
+    <AutoStartCueList>0</AutoStartCueList>
+  </General>
+  <MidiControl Device="-1" Active="0"/>
+  <Appearance>
+    <CueList Name="Arial" Size="10" Colour="FFFFFF" BgColour="000000" CueSelectedBgColour="800080" CueSelectedFontColour="FFFFFF" CueSelectedBoldText="0" CueDisabledBgColour="808080" CueDisabledFontColour="FFFFFF" CueColourStyle="0" CueListScrollBars="-1">
+      <Audio BGColour="000000" FontColour="FFFFFF"/>
+      <Wait BGColour="000000" FontColour="FFFFFF"/>
+      <Serial BGColour="000000" FontColour="FFFFFF"/>
+      <Adlib BGColour="000000" FontColour="FFFFFF"/>
+      <PlayList BGColour="000000" FontColour="FFFFFF"/>
+      <Control BGColour="000000" FontColour="FFFFFF"/>
+      <MIDI BGColour="000000" FontColour="FFFFFF"/>
+      <END BGColour="000000" FontColour="FFFFFF"/>
+      <MIDISeq BGColour="000000" FontColour="FFFFFF"/>
+      <Image BGColour="000000" FontColour="FFFFFF"/>
+      <MIDIMute BGColour="000000" FontColour="FFFFFF"/>
+      <Video BGColour="000000" FontColour="FFFFFF"/>
+      <Memo BGColour="000000" FontColour="FFFFFF"/>
+      <Network BGColour="000000" FontColour="FFFFFF"/>
+      <Launch BGColour="000000" FontColour="FFFFFF"/>
+      <AudioInput BGColour="000000" FontColour="FFFFFF"/>
+      <Message BGColour="000000" FontColour="FFFFFF"/>
+      <HTTP BGColour="000000" FontColour="FFFFFF"/>
+    </CueList>
+    <HotButtons Name="Arial" Size="12" BgColour="000000"/>
+    <ProgressBar ColourPlaying="008000" ColourPaused="0000FF" ColourWarning="FF0000" ColourInterval="808080" ColourLooping="008000" MaxWhenLooping="-1" ProgressFullHeight="-1"/>
+    <NotesHeader Name="Arial" Size="12" BgColour="000000" Colour="FF0000"/>
+    <NotesBody Name="Arial" Size="10" Colour="000000" BgColour="FFFBF0"/>
+    <Common Name="Arial" Size="10" Colour="FFFFFF" BgColour="000000" SelectedFontColour="FFFFFF" SelectedBgColour="800080" EditFontColour="000000" EditBgColour="FFFFFF" ControlFocusColour="000000"/>
+    <SelectedCueWindow Colour="FFFFFF" BgColour="000000"/>
+    <Buttons StopwatchFontColour="FFFFFF" StopwatchBgColour="000000" ClockFontColour="FFFFFF" ClockBgColour="000000" StopAllFontColour="FFFF00" StopAllBgColour="000000" FadeAllFontColour="00FFFF" FadeAllBgColour="000000" AdvanceFontColour="FF8000" AdvanceBgColour="000000" CountDownTimerFontColourNormal="FFFFFF" CountDownTimerBgColourNormal="008000" CountDownTimerFontColourWarning="FF0000" CountDownTimerBgColourWarning="000000"/>
+    <HideFractionalSeconds>0</HideFractionalSeconds>
+  </Appearance>
+  <Audio PreviewDeviceName="Default" PreviewDeviceChans="1">
+    <Patch Name="Audio Output 1" DeviceName="Default" DeviceChans="1"/>
+    <Patch Name="Audio Output 2" DeviceName="Default" DeviceChans="1"/>
+  </Audio>
+  <MIDI>
+    <Muting Patch="0" Command="0" Channel="0"/>
+  </MIDI>
+  <Network/>
+  <Messages Adapter="Local Host">
+    <Timeout>0</Timeout>
+    <Font Enabled="0" Name="Arial" BGColour="000000" FontColour="FFFFFF" DisplayStyle="0"/>
+  </Messages>
+  <HotButtons ColumnCount="1" RowCount="1" PageCount="1" UseCueDescriptions="0">
+    <Button Caption="1" CaptionColour="000000" BtnColour="FFFFFF" UID="" List="0"/>
+  </HotButtons>
+  <Layouts DefaultLayout="0">
+    <Layout ColumnStates="15#56,40,39,42,87,98,77,76,93,40,46,53,62,79,63#0,1,2,3,4,5,6,7,8,9,10,11,12,13,14#1,1,1,1,1,1,1,1,1,1,1,1,1,1,1" DirectEdit="0" LimitedUser="0" Name="Default Layout">
+      <Adlib ColumnStates="15#56,40,39,42,87,98,77,76,93,40,46,53,62,79,63#0,1,2,3,4,5,6,7,8,9,10,11,12,13,14#1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"/>
+      <Windows>
+        <fmMain Top="0" Left="0" Height="500" Width="500" Maximised="-1"/>
+      </Windows>
+      <Notes UpperPaneSize="108" LowerPaneSize="108"/>
+      <sitelist>
+				<site dpi="96" id="fmMain.DockSite">
+					<zone kind="HORZ">
+						<zone kind="VERT" size="228" dsize="0.1198738170347">
+							<zone kind="PANEL" id="fmMain.dkCueControls" visible="1" size="290" dsize="0.319031903190319"/>
+							<zone kind="PANEL" id="fmMain.dkAdvance" visible="0" size="79" dsize="0.0986843389895377"/>
+							<zone kind="PANEL" id="fmMain.dkGo" visible="1" size="199" dsize="0.219051820843836"/>
+							<zone kind="PANEL" id="fmMain.dkStopAll" visible="1" size="209" dsize="0.230089942750766"/>
+							<zone kind="PANEL" id="fmMain.dkFadeAll" visible="1" size="211" dsize="0.231826333215078"/>
+							<zone kind="PANEL" id="fmMain.dkStopwatch" visible="0" size="104" dsize="0.119221269072075"/>
+							<zone kind="PANEL" id="fmMain.dkClock" visible="0" size="50" dsize="0.0564344653568301"/>
+							<zone kind="PANEL" id="fmMain.dkElapsedTime" visible="0" size="32" dsize="0.0340059123933133"/>
+							<zone kind="PANEL" id="fmMain.dkCuePoints" visible="0" size="32" dsize="0.0337035030571866"/>
+							<zone kind="PANEL" id="fmMain.dkRemainingTime" visible="0" size="34" dsize="0.0376006177190997"/>
+							<zone kind="PANEL" id="fmMain.dkCountdownTimer" visible="0" size="95" dsize="0.103454867941743"/>
+							<zone kind="PANEL" id="fmMain.dkVideoPreview" visible="0" size="927" dsize="1"/>
+						</zone>
+						<zone kind="PANEL" id="fmMain.dkCueList" visible="1" size="1674" dsize="0.8801261829653" isspace="1"/>
+						<zone kind="VERT" size="153" dsize="0.080441640378549">
+							<zone kind="PANEL" id="fmMain.dkScheduler" visible="0" size="80" dsize="0.094603282348581"/>
+							<zone kind="PANEL" id="fmMain.dkInfo" visible="0" size="32" dsize="0.0122418403294824"/>
+							<zone kind="PANEL" id="fmMain.dkNotes" visible="0" size="102" dsize="0.114696187042105"/>
+							<zone kind="PANEL" id="fmMain.dkHotButtons" visible="0" size="84" dsize="0.094578383056071"/>
+							<zone kind="PANEL" id="fmMain.dkAdlibList" visible="0" size="55" dsize="0.0607976444690869"/>
+							<zone kind="PANEL" id="fmMain.dkExtTools" visible="0" size="169" dsize="0.18666555740349"/>
+							<zone kind="PANEL" id="fmMain.dkCueLibrary" visible="0" size="182" dsize="0.200463510873548"/>
+							<zone kind="PANEL" id="fmMain.dkProductionNotes" visible="0" size="223" dsize="0.243447019417327"/>
+							<zone kind="PANEL" id="fmMain.dkAudioPreview" visible="0" size="315" dsize="0.341772151898733"/>
+							<zone kind="VERT" size="927" dsize="1">
+								<zone kind="PANEL" id="fmMain.dkAudioOutputs" visible="0" size="385" dsize="0.418367346938776"/>
+								<zone kind="PANEL" id="fmMain.dkSelectedCue" visible="0" size="927" dsize="1"/>
+							</zone>
+						</zone>
+					</zone>
+				</site>
+			</sitelist>
+    </Layout>
+  </Layouts>
+  <Schedule AutoStart="0" SortColumn="1" SortDirection="0"/>
+  <CountdownTimer Target="12:00:00 AM" Warning="60"/>
+  <Video Visible="0">
+    <Screen Name="Window" Top="0" Left="0" Height="0" Width="0" Colour="000000" Monitor="1" Active="0" StayOnTop="0">
+      <Logo Top="0" Left="0" Height="0" Width="0" Colour="000000" FileName="" FullScreen="0"/>
+    </Screen>
+    <Screen Name="Window" Top="0" Left="0" Height="0" Width="0" Colour="000000" Monitor="1" Active="0" StayOnTop="0">
+      <Logo Top="0" Left="0" Height="0" Width="0" Colour="000000" FileName="" FullScreen="0"/>
+    </Screen>
+    <Screen Name="Window" Top="0" Left="0" Height="0" Width="0" Colour="000000" Monitor="1" Active="0" StayOnTop="0">
+      <Logo Top="0" Left="0" Height="0" Width="0" Colour="000000" FileName="" FullScreen="0"/>
+    </Screen>
+    <Screen Name="Window" Top="0" Left="0" Height="0" Width="0" Colour="000000" Monitor="1" Active="0" StayOnTop="0">
+      <Logo Top="0" Left="0" Height="0" Width="0" Colour="000000" FileName="" FullScreen="0"/>
+    </Screen>
+  </Video>
+  <CueList>
+    <Cue>
+      <UID>{5EBEC349-9C91-4A29-874E-DE4A6D4997F6}</UID>
+      <Q>1</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S1 News Report - MTRCB intro</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="81" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\01 MTRCB intro.wav" Duration="17677" StopPos="17677"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="2000" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{8360A901-96F1-4067-A238-85AF27C9C59A}</UID>
+      <Q>2</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S1 - Censor BEEP (disclaimer)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="87" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\02 Censor beep.wav" Duration="562" StopPos="562"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="300" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{DA0D5DC3-49A5-4655-8820-79237D3FB52D}</UID>
+      <Q>3</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S1 - MTRCB intro (closing)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="69" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\01 MTRCB intro.wav" Duration="17677" StopPos="17677"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="2000" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{01966BDA-991C-45E8-8FA1-8A502B32B276}</UID>
+      <Q>4</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S2 Introduction - School bell</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="82" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\03 School bell.wav" Duration="2971" StopPos="2971"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="1000" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{B8A142E8-F419-47CA-B153-963CDDA20160}</UID>
+      <Q>5</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S2 - Runway music (MC rampa)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="84" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\04 Runway music.wav" Duration="16288" StopPos="16288"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="2000" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{0DA905DF-53B1-4C61-A54A-A226575A1069}</UID>
+      <Q>6</Q>
+      <Type>12</Type>
+      <Enabled>-1</Enabled>
+      <Description>S3 Reminiscing - no sound cues (memo)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="0" Shift="" Direction="0"/>
+      <SecondTrigger Mode="0"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <Notes>No sound in Scene 3. Press GO to move on.</Notes>
+    </Cue>
+    <Cue>
+      <UID>{FC2103C3-B0EC-4DA6-B4F0-72EB1C03BA33}</UID>
+      <Q>7-8.1</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S4 Chat - Typing (line 1)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="89" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\05 Typing.wav" Duration="6829" StopPos="3000"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="500" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{F0C5ABB3-79DB-4EFF-9613-4D194DC7B9D3}</UID>
+      <Q>7-8.2</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S4 Chat - Notification (line 1)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="85" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\06 Chat notification.wav" Duration="781" StopPos="781"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="300" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{949F3D7E-2C80-4089-9589-F2D673296B33}</UID>
+      <Q>7-8.3</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S4 Chat - Typing (line 2)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="73" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\05 Typing.wav" Duration="6829" StopPos="3000"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="500" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{B9EAA80A-F217-407F-AF4B-B33844BEB2F8}</UID>
+      <Q>7-8.4</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S4 Chat - Notification (line 2)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="79" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\06 Chat notification.wav" Duration="781" StopPos="781"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="300" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{BC2676DD-6A1D-4C88-8E0B-2BC70B1C7AB5}</UID>
+      <Q>7-8.5</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S4 Chat - Typing (line 3)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="80" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\05 Typing.wav" Duration="6829" StopPos="3000"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="500" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{67D4C4A2-1ECC-4D95-ACF6-7E8F25673A87}</UID>
+      <Q>7-8.6</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S4 Chat - Notification (line 3)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="65" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\06 Chat notification.wav" Duration="781" StopPos="781"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="300" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{8AAB530B-5288-414F-96C5-B0A8EA424C20}</UID>
+      <Q>9</Q>
+      <Type>12</Type>
+      <Enabled>-1</Enabled>
+      <Description>S5 Confession - no sound cues (memo)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="0" Shift="" Direction="0"/>
+      <SecondTrigger Mode="0"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <Notes>No sound in Scene 5. Press GO to move on.</Notes>
+    </Cue>
+    <Cue>
+      <UID>{5B64EBB7-F9EA-464F-B519-BBE37BEB9EAF}</UID>
+      <Q>10</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S6 Where We Are Now - School bell</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="83" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\03 School bell.wav" Duration="2971" StopPos="2971"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="1000" AtEnd="0"/>
+    </Cue>
+    <Cue>
+      <UID>{A9D58C1C-FB98-47BC-B9A4-618836FDBEFA}</UID>
+      <Q>11</Q>
+      <Type>0</Type>
+      <Enabled>-1</Enabled>
+      <Description>S6 - Pwede nang mangarap (Lyka ad)</Description>
+      <Exclusive Mode="0" FadeTime="200"/>
+      <Trigger Key="68" Shift="" Direction="0"/>
+      <SecondTrigger Mode="3"/>
+      <Ignore FadeAll="0" StopAll="0" PauseAll="0" ResumeAll="0"/>
+      <Wait Pre="0" Post="0"/>
+      <CuePoints/>
+      <Appearance BGColour="000000" FontColour="FFFFFF"/>
+      <Advance Action="1" Target="0"/>
+      <File Name="C:\Users\ralph\Downloads\Play Sound Cues\07 Pwede nang mangarap - Lyka.wav" Duration="11325" StopPos="11325"/>
+      <AudioChannel>1</AudioChannel>
+      <Loops>1</Loops>
+      <Volume-dB>0</Volume-dB>
+      <Pan>0</Pan>
+      <SpeedStyle>0</SpeedStyle>
+      <Speed>100</Speed>
+      <Fade In="0" Out="2000" AtEnd="0"/>
+    </Cue>
+  </CueList>
+  <AdlibList/>
+</Production>
