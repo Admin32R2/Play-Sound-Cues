@@ -23,7 +23,8 @@ const DEFAULT_CUES = [
   audioCue('d3', '3', 'E', 'S1 - MTRCB intro (closing)', '03-mtrcb-intro.mp3', 2000),
   audioCue('d4', '4', 'R', 'S2 Introduction - School bell', '03-school-bell.wav', 1000),
   audioCue('d5', '5', 'T', 'S2 - Runway music (MC rampa)', '04-runway-music.mp3', 2000),
-  memoCue('d6', '6', 'S3 Reminiscing - no sound cues (memo)', 'No sound in Scene 3. Press Play to move on.'),
+  audioCue('d6', '6.1', 'G', 'S3 - Flashback', '08-flashback.mp3', 500),
+  audioCue('d16', '6.2', 'H', 'S3 - End of flashback', '09-end-of-flashback.mp3', 500),
   audioCue('d7', '7-8.1', 'Y', 'S4 Chat - Typing (line 1)', '05-typing.mp3', 500, 3000),
   audioCue('d8', '7-8.2', 'U', 'S4 Chat - Notification (line 1)', '06-chat-notification.mp3', 300),
   audioCue('d9', '7-8.3', 'I', 'S4 Chat - Typing (line 2)', '05-typing.mp3', 500, 3000),
@@ -45,6 +46,8 @@ const LIBRARY = [
   { file: '05-typing.mp3', name: 'Typing', fade: 500 },
   { file: '06-chat-notification.mp3', name: 'Chat notification', fade: 300 },
   { file: '07-pwede-nang-mangarap-lyka.mp3', name: 'Pwede nang mangarap - Lyka', fade: 2000 },
+  { file: '08-flashback.mp3', name: 'Flashback', fade: 500 },
+  { file: '09-end-of-flashback.mp3', name: 'End of flashback', fade: 500 },
 ];
 
 const ICON = {
