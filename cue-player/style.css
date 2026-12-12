@@ -122,6 +122,12 @@ kbd {
 .bar-fill.warn { background: var(--warn); }
 .bar-fill.fading { background: var(--fade); }
 
+.boost { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.boost[hidden] { display: flex; visibility: hidden; }
+.boost input[type=range] { flex: 1; min-width: 80px; accent-color: var(--sel); cursor: pointer; }
+.boost-val { font-variant-numeric: tabular-nums; font-size: 14px; min-width: 46px; text-align: right; }
+.boost-val.loud { color: #ffcf66; }
+
 .controls { display: flex; gap: 10px; }
 .ctl {
   display: flex;

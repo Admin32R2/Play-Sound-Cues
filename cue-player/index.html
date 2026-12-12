@@ -40,6 +40,12 @@
           <div class="t-right"><span class="t-label">Remaining</span><span class="t-val big" id="curRemaining">0.0</span></div>
         </div>
         <div class="bar"><div class="bar-fill" id="curBar"></div></div>
+        <div class="boost" id="boost">
+          <label class="t-label" for="boostRange">Volume boost</label>
+          <input type="range" id="boostRange" min="0" max="400" step="5" value="100" title="Make this cue louder or quieter (100% = original)">
+          <span class="boost-val" id="boostVal">100%</span>
+          <button id="boostReset" class="small" type="button" title="Back to the original volume">Reset</button>
+        </div>
       </div>
 
       <div class="controls">

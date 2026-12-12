@@ -170,6 +170,7 @@ const els = {
   stopAllBtn: $('#stopAllBtn'), editBtn: $('#editBtn'), editbar: $('#editbar'),
   fileInput: $('#fileInput'), resetBtn: $('#resetBtn'), autoAdvance: $('#autoAdvance'),
   curQ: $('#curQ'), curHot: $('#curHot'), curOthers: $('#curOthers'), curDesc: $('#curDesc'),
+  boost: $('#boost'), boostRange: $('#boostRange'), boostVal: $('#boostVal'), boostReset: $('#boostReset'),
   curNotes: $('#curNotes'), curElapsed: $('#curElapsed'), curRemaining: $('#curRemaining'), curBar: $('#curBar'),
   toast: $('#toast'),
   addBtn: $('#addBtn'), archiveBtn: $('#archiveBtn'), archiveCount: $('#archiveCount'),
@@ -270,6 +271,26 @@ function updateRowTimes(c) {
   row.classList.toggle('missing', missing.has(c.id));
 }
 
+function updateBoost(c) {
+  const show = !!c && c.type === 'audio';
+  els.boost.hidden = !show;
+  if (!show) return;
+  const pct = volToPct(c.vol);
+  if (document.activeElement !== els.boostRange) els.boostRange.value = String(pct);
+  els.boostVal.textContent = `${pct}%`;
+  els.boostVal.classList.toggle('loud', pct > 100);
+  els.boostReset.disabled = !c.vol;
+}
+// Volume boost slider: per cue, applied live to the sound if it is playing
+function setCueVolume(c, pct) {
+  c.vol = pctToVol(pct);
+  const p = players.get(c.id);
+  if (p && !p.fade) setGain(p, dbToGain(c.vol));
+  const cell = els.rows.querySelector(`.row[data-id="${CSS.escape(c.id)}"] .c-vol`);
+  if (cell) cell.textContent = `${c.vol}dB`;
+  updateBoost(c);
+}
+
 function updateTransport() {
   const c = selectedCue();
   const p = c && players.get(c.id);
@@ -290,6 +311,8 @@ function updateTransport() {
   els.curRemaining.textContent = c && c.type === 'audio' && dur != null ? fmt(dur - elapsed) : '';
   els.curBar.style.width = p && dur ? `${Math.min(100, (elapsed / dur) * 100)}%` : '0';
   els.curBar.className = 'bar-fill' + (p ? (p.fade ? ' fading' : p.paused ? ' paused' : (dur - elapsed <= WARN_SECONDS ? ' warn' : '')) : '');
+
+  updateBoost(c);
 
   const others = [...players.keys()].filter(id => !c || id !== c.id).length;
   els.curOthers.textContent = others ? `${others} other sound${others > 1 ? 's' : ''} playing` : '';
@@ -334,21 +357,35 @@ function moveSelection(dir) {
 
 /* ---------------- Audio engine ---------------- */
 
-// iPhone/iPad ignore audio.volume, so fades there go through Web Audio (works when hosted over http/https).
-const VOLUME_LOCKED = (() => { const a = document.createElement('audio'); a.volume = 0.5; return a.volume !== 0.5; })();
+// Sounds go through Web Audio so they can be boosted past 100% (audio.volume stops at 1,
+// and iPhone/iPad ignore it). A limiter at the end keeps boosted sound from clipping.
+// Web Audio can't read local files, so opened as file:// the boost stops at 100%.
 let actx = null;
+let limiter = null;
 function makeGainNode(audio) {
-  if (!VOLUME_LOCKED || location.protocol === 'file:') return null;
+  if (location.protocol === 'file:') return null;
   try {
     actx ??= new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === 'suspended') actx.resume();
+    if (!limiter) {
+      limiter = actx.createDynamicsCompressor();
+      limiter.threshold.value = -1;
+      limiter.knee.value = 0;
+      limiter.ratio.value = 20;
+      limiter.attack.value = 0.003;
+      limiter.release.value = 0.25;
+      limiter.connect(actx.destination);
+    }
     const src = actx.createMediaElementSource(audio);
     const g = actx.createGain();
-    src.connect(g).connect(actx.destination);
+    src.connect(g).connect(limiter);
     return g;
   } catch { return null; }
 }
 const dbToGain = db => Math.pow(10, (db || 0) / 20);
+const MUTE_DB = -60;
+const volToPct = db => (db <= MUTE_DB ? 0 : Math.round(dbToGain(db) * 20) * 5);
+const pctToVol = pct => (pct <= 0 ? MUTE_DB : Math.round(200 * Math.log10(pct / 100)) / 10);
 function setGain(p, v) {
   p.gain = v;
   if (p.gainNode) p.gainNode.gain.value = v;
@@ -1148,6 +1185,17 @@ els.rows.addEventListener('keydown', e => {
 const onButton = (btn, fn) => btn.addEventListener('click', () => { fn(); btn.blur(); });
 onButton(els.playBtn, playPause);
 onButton(els.fadeBtn, fadeOut);
+els.boostRange.addEventListener('input', () => {
+  const c = selectedCue();
+  if (c && c.type === 'audio') setCueVolume(c, Number(els.boostRange.value));
+});
+els.boostRange.addEventListener('change', () => { save(); els.boostRange.blur(); });
+onButton(els.boostReset, () => {
+  const c = selectedCue();
+  if (!c || c.type !== 'audio') return;
+  setCueVolume(c, 100);
+  save();
+});
 onButton(els.nextBtn, nextAndPlay);
 onButton(els.stopAllBtn, stopAll);
 onButton(els.editBtn, () => setEditMode(!editMode));
@@ -1202,7 +1250,7 @@ els.autoAdvance.addEventListener('change', () => {
 
 /* ---------------- Keyboard ---------------- */
 
-const isTextField = t => t instanceof HTMLElement && t.matches('input:not([type=checkbox]), textarea, select, [contenteditable="true"]');
+const isTextField = t => t instanceof HTMLElement && t.matches('input:not([type=checkbox]):not([type=range]), textarea, select, [contenteditable="true"]');
 
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
