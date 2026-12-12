@@ -87,7 +87,35 @@ let editMode = false;
 let rafId = 0;
 
 function defaultState() {
-  return { cues: DEFAULT_CUES.map(c => ({ ...c })), selectedId: DEFAULT_CUES[0].id, autoAdvance: false, archive: [], uploads: [] };
+  return {
+    cues: DEFAULT_CUES.map(c => ({ ...c })), selectedId: DEFAULT_CUES[0].id, autoAdvance: false,
+    archive: [], uploads: [], seenDefaults: DEFAULT_CUES.map(c => c.id),
+  };
+}
+// Bring a saved list up to date with cues added to the show since it was saved,
+// without touching the cues the user already has.
+function mergeNewDefaults(st) {
+  const known = new Set([...st.cues, ...st.archive].map(c => c.id));
+  const seen = new Set(Array.isArray(st.seenDefaults) ? st.seenDefaults : known);
+  const hotTaken = hot => hot && st.cues.some(c => c.hot === hot);
+  DEFAULT_CUES.forEach((d, di) => {
+    const i = st.cues.findIndex(c => c.id === d.id);
+    // a default that used to be a "no sound" memo and now has a sound
+    if (i >= 0 && st.cues[i].type === 'memo' && d.type === 'audio') {
+      const hot = st.cues.some((c, j) => j !== i && c.hot === d.hot) ? '' : d.hot;
+      st.cues[i] = { ...d, hot };
+      return;
+    }
+    if (seen.has(d.id) || known.has(d.id)) return;
+    // place it after the nearest earlier default cue still in the list
+    let at = 0;
+    for (let k = di - 1; k >= 0; k--) {
+      const p = st.cues.findIndex(c => c.id === DEFAULT_CUES[k].id);
+      if (p >= 0) { at = p + 1; break; }
+    }
+    st.cues.splice(at, 0, { ...d, hot: hotTaken(d.hot) ? '' : d.hot });
+  });
+  st.seenDefaults = DEFAULT_CUES.map(c => c.id);
 }
 function loadState() {
   try {
@@ -99,6 +127,7 @@ function loadState() {
         if (c.stored && !c.blobKey) c.blobKey = c.id;
         if (c.stored && !st.uploads.some(u => u.key === c.blobKey)) st.uploads.push({ key: c.blobKey, name: c.desc });
       }
+      mergeNewDefaults(st);
       return st;
     }
   } catch { /* ignore */ }
